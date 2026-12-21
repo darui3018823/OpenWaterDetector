@@ -1,5 +1,5 @@
 # Open Water Detector repository instructions
 
-- `version`はSemVerで管理する。既存のバージョン番号を上書きして使い回さず、修正はpatch、後方互換の機能追加はminor、破壊的変更はmajorを繰り上げる。
-- リリースまたは配布用jarを作る前に、`gradle.properties`の`version`を次の適切な番号へ更新する。
+- バージョンは`{MinecraftMajor}.{MinecraftMinor}.{MinecraftPatch}.{BuildNum}`で管理する。詳しい規則は`CLAUDE.md`に従う。
+- リリースまたは配布用jarを作る前に、`gradle.properties`の`build_number`を次の番号へ更新する。既存の番号は使い回さない。
 - 変更は作業単位ごとにこまめにコミットする。

@@ -8,7 +8,7 @@ Source: [github.com/darui3018823/OpenWaterDetector](https://github.com/darui3018
 
 License: BSD 2-Clause
 
-Install the jar that matches your Minecraft version (`+mc26.3` or `+mc26.4.1`) together with Fabric Loader 0.20.1+, Fabric API, and Fabric Language Kotlin 1.14.4+ in the client instance.
+Install the jar that matches your Minecraft version (`26.3.0.x` for 26.3, `26.4.1.x` for 26.4.1) together with Fabric Loader 0.20.1+, Fabric API, and Fabric Language Kotlin 1.14.4+ in the client instance.
 
 When a fishing bobber is present, the mod checks the vanilla Open Water state and the vanilla rain-bonus condition every 5 ticks. It prints a chat message only when either state changes (or when a new bobber is cast):
 
@@ -34,7 +34,9 @@ $env:JAVA_HOME = 'C:\Users\daruks\.jdks\jdk-25.0.4'
 .\gradlew.bat build -Pminecraft_version=26.4.1 -Pminecraft_dependency='~26.4' -Pfabric_api_version='0.170.0+26.4.1'
 ```
 
-The mod jar is written to `build/libs/`, for example `open-water-detector-2.0.0+mc26.3.jar`.
+The mod jar is written to `build/libs/`, for example `open-water-detector-26.3.0.0.jar`.
+
+The version is `{MinecraftMajor}.{MinecraftMinor}.{MinecraftPatch}.{BuildNum}`; see `CLAUDE.md`. Pushing a tag such as `v26.4.1.0` builds both jars and publishes them as a GitHub Release.
 
 ### Moving the default to 26.4.1
 
