@@ -2,6 +2,9 @@
 # and submitted pull request. This can help catch issues that only occur on
 # certain platforms or Java versions, and provides a first line of defence
 # against bad commits.
+#
+# The mod is built for every supported Minecraft version. The first entry
+# matches the defaults in gradle.properties; the others override them with -P.
 
 name: build
 on: [pull_request, push]
@@ -9,6 +12,17 @@ on: [pull_request, push]
 jobs:
   build:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - minecraft: '26.3'
+            minecraft_dependency: '~26.3'
+            fabric_api: '0.170.0+26.3'
+          - minecraft: '26.4.1'
+            minecraft_dependency: '~26.4'
+            fabric_api: '0.170.0+26.4.1'
+    name: build (Minecraft ${{ matrix.minecraft }})
     steps:
       - name: checkout repository
         uses: actions/checkout@v6
@@ -22,9 +36,13 @@ jobs:
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
       - name: build
-        run: ./gradlew build
+        run: >-
+          ./gradlew build
+          -Pminecraft_version=${{ matrix.minecraft }}
+          -Pminecraft_dependency=${{ matrix.minecraft_dependency }}
+          -Pfabric_api_version=${{ matrix.fabric_api }}
       - name: capture build artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: Artifacts
+          name: Artifacts-mc${{ matrix.minecraft }}
           path: build/libs/
